@@ -59,8 +59,10 @@ Copy and save this identifier, we will use it to connect light clients to this i
 860d4bbff6ab545bb616a8e6d49c8ea0046ccfb933535ae80cdc3f4c23b8e56ba7595335554dce75ed20fdc11cbf52355965cb4d85fa07c7180d965a5868169d@77.71.213.250
 
 - Remove light client data if any:
+
  rm -fr ~/.light/geth/lightchaindata/*
 - start a LES client
+
  ./build/bin/geth --light --nodiscover --datadir "~/.light" --port 30305 console
 
 It should start sending data to influxdb soon.
