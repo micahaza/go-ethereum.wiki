@@ -44,6 +44,8 @@ If you want to run the app and see what it does
 
     - database: ethereumStatistics
 
+Import grafana JSON dashboard from here: https://github.com/micahaza/les-grafana-dashboards
+
 Now we need to fast sync a brand new ethereum blockchain
 
 - rm -rf ~/.ethereum/geth/chaindata/
@@ -66,3 +68,6 @@ Copy and save this identifier, we will use it to connect light clients to this i
  ./build/bin/geth --light --nodiscover --datadir "~/.light" --port 30305 console
 
 It should start sending data to influxdb soon.
+
+json file for grafana dashboard can be found here: 
+
