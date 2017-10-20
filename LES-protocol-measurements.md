@@ -80,7 +80,7 @@ Remove light client data if any:
 
 From the light client console you have to add light server as a peer like this:
 
-`admin.addPeer("enode://860d4bbff6ab545bb616a8e6d49c8ea0046ccfb933535ae80cdc3f4c23b8e56ba7595335554dce75ed20fdc11cbf52355965cb4d85fa07c7180d965a5868169d:127.0.0.1")`
+`admin.addPeer("enode://860d4bbff6ab545bb616a8e6d49c8ea0046ccfb933535ae80cdc3f4c23b8e56ba7595335554dce75ed20fdc11cbf52355965cb4d85fa07c7180d965a5868169d@127.0.0.1:30303")`
 
 It should start sending data to influxdb soon.
 
