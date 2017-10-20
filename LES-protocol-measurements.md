@@ -57,7 +57,7 @@ Import grafana JSON dashboard from here: https://github.com/micahaza/les-grafana
 
 Now we need to remove chaindata and fast sync a brand new ethereum blockchain
 
-`bash$ rm -rf ~/.ethereum/geth/chaindata/
+`bash$ rm -rf ~/.ethereum/geth/chaindata/`
 
 `bash$ ./build/bin/geth --fast --cache=1024`
 
@@ -74,9 +74,9 @@ Copy and save this identifier, we will use it to connect light clients to this i
 
 Remove light client data if any:
 
-`bash$ rm -fr ~/.light/geth/lightchaindata/*
+`bash$ rm -fr ~/.light/geth/lightchaindata/*`
 
-bash$ ./build/bin/geth --light --nodiscover --datadir "~/.light" --port 30305 console`
+`bash$ ./build/bin/geth --light --nodiscover --datadir "~/.light" --port 30305 console`
 
 It should start sending data to influxdb soon.
 
