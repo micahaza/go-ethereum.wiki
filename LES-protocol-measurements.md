@@ -69,5 +69,4 @@ Copy and save this identifier, we will use it to connect light clients to this i
 
 It should start sending data to influxdb soon.
 
-json file for grafana dashboard can be found here: 
 
