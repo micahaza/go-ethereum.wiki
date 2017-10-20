@@ -1,20 +1,27 @@
-Welcome to the go-ethereum wiki!
+## This is the main documentation of influxdb + grafana measurements of the LES protocol.
 
-This is the main documentation of influxdb + grafana measurements of the LES protocol.
+**The main goal was to find a way to measure Ethereum internal variables like cost, total cost, request count to help developers to understand how Ethereum and especially LES protocol could be improved.**
 
-Requirements:
+The solution will use influxdb time series database to store data and grafana to show nice graphs about what's going on. I've added a new command line flag **--lightservstats**. It has to be provided otherwise you'll see no data and no graph. 
+
+### Requirements
 - docker
 - golang version >= 1.8
+- git
 
-If you want to run the app and see what it does
+### How to set up and run metrics
 
 1. Build the app
+  
+First we have to update our go-ethereum code.
 
-  bash$ make geth
+After we have to buld geth application
+
+`bash$ make geth`
 
 2. Run influxdb:
 
- bash$ docker run -d --volume=/var/influxdb:/data -p 8083:8083 -p 8086:8086 tutum/influxdb:latest
+`bash$ docker run -d --volume=/var/influxdb:/data -p 8083:8083 -p 8086:8086 tutum/influxdb:latest`
 
 3. Set up influxdb
 
@@ -24,7 +31,7 @@ If you want to run the app and see what it does
 
 4. Run grafana
 
-  bash$ docker run -d -p 9090:3000/tcp grafana/grafana
+  `bash$ docker run -d -p 9090:3000/tcp grafana/grafana`
 
   Open the browser again and go to http://localhost:9090
 
@@ -42,30 +49,32 @@ If you want to run the app and see what it does
 
     InfluxDB Details
 
-    - database: ethereumStatistics
+    - database: ethereumStatistics ( which we've created in influxdb before)
 
 Import grafana JSON dashboard from here: https://github.com/micahaza/les-grafana-dashboards
 
-Now we need to fast sync a brand new ethereum blockchain
+5. Light sync
 
-- rm -rf ~/.ethereum/geth/chaindata/
-- Fast sync: ./build/bin/geth --fast --cache=1024
+Now we need to remove chaindata and fast sync a brand new ethereum blockchain
 
-When it is done,
+`bash$ rm -rf ~/.ethereum/geth/chaindata/`
+`bash$ ./build/bin/geth --fast --cache=1024`
 
-- Start light server: ./build/bin/geth --lightservstats --lightserv 50 console
+When it is done, we have to start light server with `--lightservstats` option:
+ 
+`bash$ ./build/bin/geth --lightservstats --lightserv 50 console`
 
-It will show you at the beginning enode://....
+It will show you at the beginning **enode://....**
 
 Copy and save this identifier, we will use it to connect light clients to this instance.
 860d4bbff6ab545bb616a8e6d49c8ea0046ccfb933535ae80cdc3f4c23b8e56ba7595335554dce75ed20fdc11cbf52355965cb4d85fa07c7180d965a5868169d@77.71.213.250
 
-- Remove light client data if any:
+6. Start light client
 
- rm -fr ~/.light/geth/lightchaindata/*
-- start a LES client
+Remove light client data if any:
 
- ./build/bin/geth --light --nodiscover --datadir "~/.light" --port 30305 console
+`bash$ rm -fr ~/.light/geth/lightchaindata/*
+bash$ ./build/bin/geth --light --nodiscover --datadir "~/.light" --port 30305 console`
 
 It should start sending data to influxdb soon.
 
