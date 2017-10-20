@@ -19,9 +19,9 @@ After we have to buld geth application
 
 `bash$ make geth`
 
-2. Run influxdb:
+2. Run influxdb
 
-`bash$ docker run -d --volume=/var/influxdb:/data -p 8083:8083 -p 8086:8086 tutum/influxdb:latest`
+bash$ docker run -d --volume=/var/influxdb:/data -p 8083:8083 -p 8086:8086 tutum/influxdb:latest
 
 3. Set up influxdb
 
