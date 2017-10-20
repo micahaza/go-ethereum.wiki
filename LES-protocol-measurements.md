@@ -4,6 +4,9 @@
 
 The solution will use influxdb time series database to store data and grafana to show nice graphs about what's going on. I've added a new command line flag **--lightservstats**. It has to be provided otherwise you'll see no data and no graph. 
 
+Example graph
+![grafana example](https://raw.githubusercontent.com/micahaza/les-grafana-dashboards/master/LES-grafana-example.png)
+
 ### Requirements
 - docker
 - golang version >= 1.8
